@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Tablero Bingo</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styleModo.css') }}">
+    </head>
+    <body>
+        <main class="layout">
+
+            <!-- COLUMNA 1 -->
+            <section class="left">
+                <h3>Balotas Jugadas</h3>
+                <div>
+                <div class="letter-grid">
+                    <div class="letter" >B</div>
+                    <div class="letter" >I</div>
+                    <div class="letter" >N</div>
+                    <div class="letter" >G</div>
+                    <div class="letter" >O</div>
+                </div>
+                <div id="drawn-balls" class="balls-grid">
+                    {% for n in range(1,76) %}
+                        <div class="ball" data-number="{{ n }}">{{ n }}</div>
+                    {% endfor %}
+                </div>
+                </div>
+            </section>
+
+            <section class="right">
+
+                <!-- FILA 1 -->
+                <div class="mode">
+                    <h3>Modo de Juego: {{ mode }}</h3>
+                    <div class="grid">
+                        {% for l in ["B", "I", "N", "G", "O"] %}
+                            <div class="headerb">{{ l }}</div>
+                        {% endfor %}
+                        {% for row in pattern %}
+                            {% for cell in row %}
+                                <div class="cell {% if cell == 1 %}active{% endif %}"></div>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- FILA 2 -->
+                <div class="draw">
+                    <h2 id="current-ball" class="ball-display">—</h2>
+                    <button class="circle-btn" onclick="drawBall()">Sacar balota</button>
+                </div>
+
+            </section>
+
+        </main>
+        <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+    </body>
+</html>

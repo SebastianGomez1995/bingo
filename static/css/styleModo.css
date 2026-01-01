@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    line-height: 20px;
+    background-color:  #0f172a;
+    color: #272727;
+}
+h1, h2, p, h3 {
+    margin: 0;
+    color: azure;
+    padding-bottom: 20px;
+}
+
+.layout {
+    display: grid;
+    padding: 5% 150px 150px;
+    grid-template-columns: 1fr 1fr;
+    height: 100vh;
+    width: auto;
+}
+
+.left {
+    padding: 20px;
+    border-right: 2px ;
+}
+
+.letter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 15%);
+    padding-bottom: 2%;
+    width: auto;
+    gap: 8px;
+}
+
+.balls-grid {
+    display: grid;
+    width: auto;
+    grid-template-columns: repeat(5, 15%);
+    grid-template-rows: repeat(15, auto);
+    grid-auto-flow: column;
+    gap: 8px;
+    justify-content: start;
+}
+
+
+.ball {
+    background: #1e293b;
+    padding: 10px;
+    text-align: center;
+    border-radius: 6px;
+    color:azure;
+}
+
+.letter {
+    background: #22c55e;
+    padding: 10px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.ball.active {
+    background: #2563eb;
+    color: black;
+}
+
+.right {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+}
+
+
+.mode {
+    padding: 20px;   
+}
+.mode h3{
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 40px);
+    gap: 6px;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+}
+.headerb {
+    background: #ffcc00;
+    cursor: default;
+    text-align: center;
+    width: 40px;
+    align-items: center;
+    padding-top: 25%;
+    padding-bottom:  25%;
+         
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background: white;
+}
+
+.cell.active {
+    background: #2563eb;
+}
+
+/* FILA 2 */
+.draw {
+    padding: 20px;
+    border-top: 2px solid #1e293b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ball-display {
+    font-size: 48px;
+    font-weight: bold;
+    background: #22c55e;
+    color: #0f172a;
+    width: 200px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.2s;
+    margin-bottom: 20px;
+}
+
+.ball-display:hover{
+    box-shadow: 1px 1px 4px 4px #0EB07C;
+    transform: scale(1.05);
+}
+
+.circle-btn {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: none;
+
+    background: radial-gradient(circle at top, #ffcc00, #f39c12);
+    color: #222;
+    font-size: 24px;
+
+    cursor: pointer;
+    box-shadow: 0 6px 0 #c87f0a;
+    transition: all 0.15s ease;
+}
+
+.circle-btn:hover {
+    transform: scale(1.05);
+}
+
+.circle-btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #c87f0a;
+}
